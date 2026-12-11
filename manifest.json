@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "Quick ID Copy",
+  "version": "2.0.0",
+  "description": "Copy the id query parameter from the current URL with a keyboard shortcut.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quick-id-copy@local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "clipboardWrite",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_icon": "icons/icon.svg",
+    "default_title": "Copy id from URL"
+  },
+  "commands": {
+    "copy-id": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X",
+        "mac": "Command+Shift+X"
+      },
+      "description": "Copy the id from the current URL"
+    }
+  }
+}

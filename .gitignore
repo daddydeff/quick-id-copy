@@ -1,0 +1,11 @@
+# Build and signing output
+*.xpi
+web-ext-artifacts/
+.amo-upload-uuid
+
+# Never commit credentials
+.env
+.env.*
+
+# macOS
+.DS_Store
