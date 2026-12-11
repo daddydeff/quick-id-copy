@@ -1,8 +1,10 @@
 {
   "manifest_version": 2,
   "name": "Quick ID Copy",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Copy the id query parameter from the current URL with a keyboard shortcut.",
+  "author": "daddydeff",
+  "homepage_url": "https://github.com/daddydeff/quick-id-copy",
   "browser_specific_settings": {
     "gecko": {
       "id": "quick-id-copy@local",
