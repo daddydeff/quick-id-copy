@@ -1,23 +1,35 @@
-# Quick ID Copy (Zen / Firefox)
+# Quick ID Copy (Firefox / Zen)
 
-Copies the `id` query parameter from the current tab's URL (any site) to the clipboard.
+Copy the id from the current page's URL with one shortcut (⌘⇧X on Mac, Ctrl+Shift+X on Windows/Linux). Handy for admin panels and internal tools where you keep looking up record IDs.
 
-`https://example.com/edit.php?id=691&ref=…` → `691`
+Many web apps put the record you're viewing in the URL, like `…/edit.php?id=67&ref=…`. Quick ID Copy grabs that id for you, so you don't have to select it by hand from a long address.
 
-## Shortcuts
-| Shortcut | Works when |
-|---|---|
-| ⌘⇧X (Ctrl+Shift+X on Windows/Linux) | anywhere, including the URL bar (rebind in `about:addons` → ⚙ → Manage Extension Shortcuts) |
-| Click the toolbar "ID" button | anywhere |
+`https://example.com/edit.php?id=67&ref=…` → `67`
 
-A toast shows "Copied id 691" in the page, and the toolbar icon briefly shows the id as a badge.
+## How to use
+- Press **⌘⇧X** (Mac) or **Ctrl+Shift+X** (Windows/Linux), or click the **ID** button in the toolbar.
+- The id is copied to your clipboard, and a small "Copied id 67" message appears.
+- If the URL has no id, you'll see "No id in URL" and nothing is copied.
 
-## Install
-**Quick test (removed when Zen restarts):** open `about:debugging#/runtime/this-firefox` → *Load Temporary Add-on…* → choose `manifest.json`.
+**Works on any site** that uses an `id` parameter in the URL. The shortcut also works while you're typing in the address bar. You can change it under Add-ons → ⚙ → Manage Extension Shortcuts.
 
-**Permanent:**
-1. Build: `zip -r quick-id-copy.xpi manifest.json background.js icons` (or `npx web-ext build` if Node is installed).
-2. Either
-   - set `xpinstall.signatures.required` to `false` in `about:config`, then drag the `.xpi` into Zen, or
-   - sign it unlisted (free, auto-approved): get API keys at https://addons.mozilla.org/developers/addon/api/key/ and run
-     `npx web-ext sign --channel=unlisted --api-key=… --api-secret=…`, then install the signed `.xpi`.
+## Privacy
+Collects no data and makes no network requests. It only reads the current tab's address, and only when you press the shortcut or click the button.
+
+## Development
+**Try it locally (removed when the browser restarts):** open `about:debugging#/runtime/this-firefox` → *Load Temporary Add-on…* → choose `manifest.json`.
+
+**Check and build** (requires Node):
+```
+npx web-ext lint  --ignore-files "*.xpi" README.md LICENSE
+npx web-ext build --overwrite-dest --ignore-files "*.xpi" README.md LICENSE
+```
+The build is saved in `web-ext-artifacts/`.
+
+**Release a new version:** increase `version` in `manifest.json`, build, and upload the zip on [addons.mozilla.org](https://addons.mozilla.org/developers/addons). To sign from the terminal instead, set `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET` in your environment (never in this repo) and run:
+```
+npx web-ext sign --channel=listed --ignore-files "*.xpi" README.md LICENSE
+```
+
+## License
+[MIT](LICENSE)
