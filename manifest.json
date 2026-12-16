@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Quick ID Copy",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Copy the id query parameter from the current URL with a keyboard shortcut.",
   "author": "daddydeff",
   "homepage_url": "https://github.com/daddydeff/quick-id-copy",
@@ -53,7 +53,7 @@
   "commands": {
     "copy-id": {
       "suggested_key": {
-        "default": "Ctrl+Shift+X",
+        "default": "Alt+Shift+X",
         "mac": "Command+Shift+X"
       },
       "description": "Copy the id from the current URL"

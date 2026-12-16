@@ -1,6 +1,6 @@
 # Quick ID Copy (Firefox / Zen)
 
-Copy the id from the current page's URL with one shortcut (⌘⇧X on Mac, Ctrl+Shift+X on Windows/Linux). Handy for admin panels and internal tools where you keep looking up record IDs.
+Copy the id from the current page's URL with one shortcut (⌘⇧X on Mac, Alt+Shift+X on Windows/Linux). Handy for admin panels and internal tools where you keep looking up record IDs.
 
 Many web apps put the record you're viewing in the URL, like `…/edit.php?id=67&ref=…`. Quick ID Copy grabs that id for you, so you don't have to select it by hand from a long address.
 
@@ -10,7 +10,7 @@ Many web apps put the record you're viewing in the URL, like `…/edit.php?id=67
 Get it from Firefox Add-ons: **[Quick ID Copy on addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/quick-id-copy/)**. Works in Firefox and Zen.
 
 ## How to use
-- Press **⌘⇧X** (Mac) or **Ctrl+Shift+X** (Windows/Linux), or click the **Quick ID Copy** button in the toolbar.
+- Press **⌘⇧X** (Mac) or **Alt+Shift+X** (Windows/Linux), or click the **Quick ID Copy** button in the toolbar.
 - The id is copied to your clipboard, and a small "Copied id 67" message appears.
 - If the URL has no id, you'll see "No id in URL" and nothing is copied.
 
